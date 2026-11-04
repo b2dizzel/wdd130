@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Feed Sign Up</title>
+
+    <style>
+        * {
+            margin: 0;
+        }
+
+        body {
+            background: rgb(120, 96, 64);
+        }
+        #formContainer {
+            width: 500px;
+            border: 10px solid rgb(54, 54, 179);
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(4, auto);
+            background-color: aliceblue;
+        }
+        #top {
+            position: relative;
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+            align-self: start;
+            color: white;
+            text-shadow: 5px 1px black;
+            text-align: center;
+        }
+
+        #top img {
+            display: block;
+            width: 100%;    
+            height: auto;
+        }
+
+        .topText {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+        }
+
+        #top button {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 24px;
+            height: 24px;
+        }
+
+        .topText h1 {
+            font-size: 50px;
+        }
+
+        .topText h2 {
+            font-size: 30px;
+        }
+
+        #myForm {
+            grid-column: 1 / -1;
+            grid-row: 2 / 3;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #myForm > section {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        #myForm > label {
+            grid-column: 1;
+            text-align: right;
+        }
+
+        #myForm > input,
+        #myForm > div {
+            grid-column: 2;
+        }
+
+        #myForm > h3 {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+        
+        .books {
+            grid-column: 1 / -1;
+            grid-row: 3 / 4;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .books img {
+            width: 96px;
+            height: auto;
+        }
+
+        #username,
+        label[for="username"] {
+            grid-row: 2;
+        }
+
+        #password,
+        label[for="password"] {
+            grid-row: 3;
+        }
+
+        #email,
+        label[for="email"] {
+            grid-row: 4;
+        }
+
+        #myForm > div,
+        #myForm > label:not([for]) {
+            grid-row: 5;
+        }
+
+    </style>
+
+
+
+
+</head>
+
+<body>
+
+    <div id="formContainer">
+        <div id="top">
+            <img src="images/jesus_feeds_5000.jpeg" alt="">
+            <div class="topText">
+                <h1>Daily Feed</h1>
+                <h2>Scripture a Day</h2>
+            </div>
+            <button type="button" id="closeBtn">X</button>
+
+        </div>
+        <form id="myForm">
+            <h3>Sign Up for Daily Scripture Feed</h3>
+
+            <input type="text" id="username" name="username" required>
+            <label for="username">User Name:</label>
+
+            <input type="password" id="password" name="password" required>
+            <label for="password">Password:</label>
+
+            <input type="email" id="email" name="email" required>
+            <label for="email">Email:</label>
+
+            <div>
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Male</label>
+
+                <input type="radio" id="female" name="gender" value="female" required>
+                <label for="female">Female</label>
+            </div>
+            <label>Gender:</label>
+
+            <section>
+                <button type="submit">Submit</button>
+            </section>
+            <section>
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter">Subscribe to newsletter</label>
+            </section>
+
+            <section>
+                <input type="checkbox" id="conditions" name="conditions" required>
+                <label for="conditions">
+                    I acknowledge the terms and conditions
+                </label>
+            </section>
+        </form>
+    
+        <div class="books">
+            <img src="images/old_testament.webp" alt="">
+            <img src="images/new_testament.webp" alt="">
+            <img src="images/book_of_mormon.webp" alt="">
+            <img src="images/doctrine_and_covenants.webp" alt="">
+            <img src="images/pearl_of_great_price.webp" alt="">
+        </div>
+    </div>
+    <div id="output"></div>
+
+    <script>
+        // Here is some Javascript to start looking forward to wdd131
+        document.getElementById("closeBtn").addEventListener("click", function () {
+            document.getElementById("formContainer").style.display = "none";
+         });
+        const form = document.getElementById('myForm');
+        const output = document.getElementById('output');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Stop form from actually submitting
+
+            const formData = new FormData(form);
+            const entries = [];
+
+            for (const [key, value] of formData.entries()) {
+                if (key == "password") {
+                    entries.push(`<strong>${key}</strong>: ${value} (you should probably encrypt the password)`);
+                } else {
+                    entries.push(`<strong>${key}</strong>: ${value}`);
+                }
+            }
+
+            output.innerHTML = `
+            <br>  
+            <h3>Here is the data that would be sent to the server:</h3>
+            <ul>
+                ${entries.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+            `;
+                });
+    </script>
+
+</body>
+
+</html>
+
