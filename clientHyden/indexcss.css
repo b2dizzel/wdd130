@@ -1,0 +1,139 @@
+/* headde */
+header {
+    background-color: #0b617a;
+    display: flex;
+    align-items: center;
+    border: black solid 3px;
+    padding: 3px;
+}
+
+header a {
+    color: black;
+}
+
+.logoTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    height: 55px;
+    width: auto;
+}
+
+header nav {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 10px;    
+}
+
+header nav a {
+    padding: 9px 20px;
+    text-align: center;
+    text-decoration: none;
+}
+/* header */
+
+/* homepage main */
+body {
+    
+    background-color: #f6f1e7;
+    font-style: arial;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+main {
+    color: #24343d;
+}
+
+img {
+    border: solid #65b8ad 3px;
+}
+
+.welcome {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    width: 100%;
+    color: black;
+}
+.welcom a {
+    color: black;
+}
+
+.oahuCoast img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    display: block;
+}
+
+.beachesButton {
+    display: flex;
+    background-color: #f2b75d;
+    align-items: center;
+    border: black solid 3px;
+    text-align: center;
+    justify-content: center;
+
+    width: 170px;
+    height: 40px;
+}
+
+.explaoring {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.explaoring img {
+    width: 95%;
+}
+
+.beach {
+    grid-column: 1/2;
+}
+
+.activity {
+    grid-column: 2/3;
+}
+
+/* footer */
+
+footer {
+    background-color: #0b617a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: solid black 3px;
+    padding: 20px 40px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: black;
+}
+
+.footerInfo h3 {
+    margin: 0;
+}
+
+.footerInfo p {
+    margin: 5px 0 0;
+}
+
+.footerNav {
+    display: flex;
+    gap: 30px;
+}
+
+.footerNav a {
+    text-decoration: none;
+}
+
+.footerNav a:hover {
+    text-decoration: underline;
+}
