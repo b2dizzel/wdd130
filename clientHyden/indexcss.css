@@ -41,7 +41,7 @@ header nav a {
 body {
     
     background-color: #f6f1e7;
-    font-style: arial;
+    font-family: Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
 }
@@ -61,7 +61,7 @@ img {
     width: 100%;
     color: black;
 }
-.welcom a {
+.welcome a {
     color: black;
 }
 
@@ -76,12 +76,18 @@ img {
     display: flex;
     background-color: #f2b75d;
     align-items: center;
+    justify-content: center;
     border: black solid 3px;
     text-align: center;
-    justify-content: center;
-
+    text-decoration: none;
+    color: black;
     width: 170px;
     height: 40px;
+    cursor: pointer;
+}
+
+.beachesButton:hover {
+    background-color: #e09c38;
 }
 
 .explaoring {
