@@ -7,6 +7,7 @@ header {
     padding: 3px;
 }
 
+
 header a {
     color: black;
 }
@@ -136,4 +137,42 @@ footer a {
 
 .footerNav a:hover {
     text-decoration: underline;
+}
+
+/* beaches */
+.waimeaBay, .lanikaiBeaches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 30px;
+
+}
+
+.rightimg {
+    height: auto;
+    width: 100%;
+    margin-right: 10px;
+    
+}
+.leftimg {
+    height: auto;
+    width: 100%;
+    margin-left: 10px;
+}
+
+.txt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.righttxt {
+    grid-column: 1/2;
+}
+
+.lefttxt {
+    grid-column: 2/3;
 }
